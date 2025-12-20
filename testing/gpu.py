@@ -1,3 +1,4 @@
+#to test if your device has a GPU available for PyTorch
 import torch 
 
 if torch.cuda.is_available():
