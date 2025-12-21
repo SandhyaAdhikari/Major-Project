@@ -1,7 +1,7 @@
 """ Testing video folder and training loop together , 
     to ensure everything works as expected.
     To check if video data will be loaded into the model without issues.
-    Currently using Densenet121 to accept videos as [frames, height, width] instead of 
+    Currently using r3d_18 a video model to accept videos as [batch, channels, frames, height, width] instead of 
     [batch size, channels, height, width] for images.
  """
 
