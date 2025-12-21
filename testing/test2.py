@@ -8,7 +8,7 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 from torch.utils.data import DataLoader
-from trainval import train
+from pipeline import train
 
 
 
@@ -23,13 +23,13 @@ def main():
         transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225])
     ])
 
-    data_dir = r'D:\ml model\tt' 
+    data_dir = r'D:\ml model\testing\tt' 
     train_dataset = datasets.ImageFolder(os.path.join(data_dir), transform=data_transforms)
     train_loader = DataLoader(train_dataset, batch_size=2, shuffle=True, num_workers=2, pin_memory=True, prefetch_factor=2)
     class_names = train_dataset.classes
 
     # Section 2: Load Validation Data
-    val_dir = r'D:\ml model\tt'  # Update to your validation directory
+    val_dir = r'D:\ml model\testing\tt'  # Update to your validation directory
     val_dataset = datasets.ImageFolder(os.path.join(val_dir), transform=data_transforms)
     val_loader =  DataLoader(val_dataset, batch_size=32, num_workers=4, pin_memory=True, prefetch_factor=2)
 
@@ -77,8 +77,6 @@ def main():
     print(results)
 
 
-    with open("output.pkl", "wb") as f:
-        pickle.dump(results, f)
 
 if __name__ == "__main__":
     main()

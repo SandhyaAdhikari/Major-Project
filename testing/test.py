@@ -1,5 +1,5 @@
 from torchvision import transforms
-from torchvideofolder import find_classes, ImageFolderCustom,VideoFolderCustom
+from pipeline.torchvideofolder import find_classes, ImageFolderCustom,VideoFolderCustom
 import matplotlib.pyplot as plt
 import torchvision.transforms.functional as F
 
