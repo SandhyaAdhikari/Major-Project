@@ -34,10 +34,14 @@ def plot_results(pickle_path, save_dir="results"):
     test_loss = data['test_loss']
     test_acc = data['test_acc']
 
-    # Concatenate tensors for evaluation
-    test_labels = torch.cat(data['test_labels']).numpy()
-    test_predictions = torch.cat(data['test_predictions']).numpy()
+    # Concatenate tensors for evaluation and flatten to 1D
+    test_labels = torch.cat([t.flatten() for t in data['test_labels']]).numpy()
+    test_predictions = torch.cat([t.flatten() for t in data['test_predictions']]).numpy()
     test_logits = torch.cat(data['test_logits'])
+
+    # --- DEBUG: print shapes and first 10 values ---
+    print("DEBUG: test_labels shape:", test_labels.shape, "first 10:", test_labels[:10])
+    print("DEBUG: test_predictions shape:", test_predictions.shape, "first 10:", test_predictions[:10])
 
     # Convert logits to probabilities for class 1
     probs = F.softmax(test_logits, dim=1)[:, 1].numpy()
