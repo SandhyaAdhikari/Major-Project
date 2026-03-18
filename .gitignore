@@ -1,7 +1,39 @@
-/env 
-/testing/__pycache__ 
-/testing/tt 
-/__pycache__
-/testing/__pycache__
-/pipeline/__pycache__
-/testing/dataset 
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+venv_eval/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Jupyter
+.ipynb_checkpoints/
+*.nbconvert.ipynb
+
+# Editor settings
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+
+# ML artifacts
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.onnx
+*.pkl
+*.joblib
+
+# Logs
+*.log
